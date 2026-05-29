@@ -1,0 +1,226 @@
+---
+import { Image } from 'astro:assets';
+import StatCard from '../ui/StatCard.astro';
+import { HERO_STATS } from '../../data/stats';
+import heroFabric from '../../assets/images/hero-fabric.jpg';
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <Image
+    src={heroFabric}
+    alt="Stacked woven textiles at SKRT's Perundurai facility"
+    class="hero-image"
+    width={1400}
+    height={900}
+    loading="eager"
+    fetchpriority="high"
+  />
+
+  <div class="hero-fade" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="flex items-center gap-[10px] mb-6" aria-hidden="true">
+      <div class="w-7 h-[2px] bg-violet rounded-sm shrink-0"></div>
+      <span class="font-body text-2xs font-medium text-violet">ESTD. 1989</span>
+    </div>
+
+    <h1 class="hero-title font-display font-extrabold leading-tight text-ink" id="hero-heading">
+      Textile<br />Excellence,<br />Delivered.
+    </h1>
+
+    <p class="hero-sub font-body font-normal leading-relaxed text-warm">
+      From greige to finished goods, manufacturing and processing
+      world-class textiles for hospitality, healthcare, and home.
+    </p>
+
+    <div class="hero-buttons flex items-center gap-[14px] flex-wrap">
+      <a
+        href="#products"
+        class="inline-flex items-center gap-[10px] bg-violet text-white px-7 py-[15px] rounded-full font-body text-[15px] font-semibold transition-opacity duration-200 hover:opacity-[.88]"
+      >
+        Explore Products
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 8h12M9 4l4 4-4 4" />
+        </svg>
+      </a>
+      <a
+        href="#process"
+        class="inline-flex items-center gap-[10px] bg-transparent text-[#333] border border-black/15 px-7 py-[14px] rounded-full font-body text-[15px] font-medium transition-all duration-200 hover:border-black/30 hover:text-ink"
+      >
+        View Our Process
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 8h12M9 4l4 4-4 4" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats" aria-label="Key statistics">
+    {HERO_STATS.map((stat) => (
+      <StatCard value={stat.value} label={stat.label} icon={stat.icon} />
+    ))}
+  </div>
+</section>
+
+<style>
+  /* Hero layout is complex enough (absolute image, overlapping fade, pinned stats)
+     that a style block is cleaner than 15+ responsive Tailwind modifiers per element */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 720px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 64px 0;
+    overflow: hidden;
+    background-color: var(--color-canvas);
+  }
+
+  .hero-image {
+    position: absolute;
+    top: 0;
+    right: -6%;
+    width: 78%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 15% center;
+  }
+
+  .hero-fade {
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-hero-fade);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+    margin-top: -120px;
+  }
+
+  .hero-title {
+    font-size: var(--text-hero);
+    letter-spacing: -3px;
+    margin-bottom: 24px;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    max-width: 420px;
+    margin-bottom: 40px;
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 40px;
+    left: 64px;
+    right: 64px;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  /* ── Tablet (≤1024px) ── */
+  @media (max-width: 1024px) {
+    .hero {
+      padding: 60px 40px 0;
+    }
+
+    .hero-image {
+      width: 68%;
+      right: -2%;
+    }
+
+    .hero-content {
+      margin-top: -80px;
+    }
+
+    .hero-stats {
+      left: 40px;
+      right: 40px;
+    }
+  }
+
+  /* ── Mobile (≤768px) ── */
+  @media (max-width: 768px) {
+    .hero {
+      height: auto;
+      min-height: 100svh;
+      justify-content: flex-start;
+      padding: 100px 24px 32px;
+    }
+
+    .hero-image {
+      width: 100%;
+      right: 0;
+      left: 0;
+      object-position: center center;
+    }
+
+    .hero-fade {
+      background: linear-gradient(
+        to bottom,
+        rgba(238, 238, 240, 0.95) 0%,
+        rgba(238, 238, 240, 0.85) 25%,
+        rgba(238, 238, 240, 0.60) 50%,
+        rgba(238, 238, 240, 0.40) 70%,
+        rgba(238, 238, 240, 0.25) 100%
+      );
+    }
+
+    .hero-content {
+      max-width: 100%;
+      margin-top: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(40px, 10vw, 56px);
+      letter-spacing: -2px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      max-width: 100%;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hero-buttons a {
+      justify-content: center;
+    }
+
+    .hero-stats {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      right: auto;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 28px;
+    }
+  }
+
+  /* ── Small mobile (≤480px) ── */
+  @media (max-width: 480px) {
+    .hero {
+      padding: 90px 20px 28px;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 11vw, 48px);
+      letter-spacing: -1.5px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+    }
+  }
+</style>

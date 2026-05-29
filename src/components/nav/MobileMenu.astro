@@ -1,0 +1,120 @@
+---
+export interface Props {
+  links: ReadonlyArray<{ readonly label: string; readonly href: string }>;
+}
+
+const { links } = Astro.props;
+---
+
+<div
+  id="mobile-menu"
+  data-mobile-menu
+  aria-hidden="true"
+  aria-label="Mobile navigation"
+  role="dialog"
+  aria-modal="true"
+>
+  <nav aria-label="Mobile menu links">
+    <ul role="list">
+      {links.map(({ label, href }) => (
+        <li>
+          <a href={href} data-menu-close>{label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <a href="#contact" class="enquire-btn" data-menu-close>
+    Enquire Now
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 8h12M9 4l4 4-4 4" />
+    </svg>
+  </a>
+
+  <p class="footer-note">Sri Kalaram Textiles · Est. 1989 · Perundurai, Tamil Nadu</p>
+</div>
+
+<style>
+  [data-mobile-menu] {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 199;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 80px 40px 40px;
+    background: rgba(238, 238, 240, 0.98);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  [data-mobile-menu][aria-hidden="false"] {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  ul a {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-ink);
+    letter-spacing: -1px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: color 0.2s ease;
+  }
+
+  ul a:hover {
+    color: var(--color-violet);
+  }
+
+  .enquire-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 32px;
+    background: var(--color-violet);
+    color: #ffffff;
+    padding: 16px 32px;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+  }
+
+  .enquire-btn:hover {
+    opacity: 0.88;
+  }
+
+  .footer-note {
+    margin-top: auto;
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--color-dim);
+    letter-spacing: 0.5px;
+  }
+
+  @media (max-width: 480px) {
+    [data-mobile-menu] {
+      padding-inline: 24px;
+    }
+
+    ul a {
+      font-size: 24px;
+    }
+  }
+</style>

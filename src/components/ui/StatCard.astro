@@ -1,0 +1,29 @@
+---
+export interface Props {
+  value: string;
+  label: string;
+  icon: string;
+}
+
+const { value, label, icon } = Astro.props;
+---
+
+<div class="flex items-start gap-4 bg-white/[.78] backdrop-blur-lg rounded-lg border border-white/[.95] shadow-glass p-6 pb-5">
+  <div class="shrink-0 w-10 h-10 rounded-full bg-violet/[.08] flex items-center justify-center" aria-hidden="true">
+    <svg
+      class="w-[18px] h-[18px] stroke-violet"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <Fragment set:html={icon} />
+    </svg>
+  </div>
+  <div>
+    <p class="font-display text-2lg font-extrabold text-ink tracking-[-0.8px] leading-tight mb-[3px]">{value}</p>
+    <p class="font-body text-2xs font-normal text-ghost">{label}</p>
+    <div class="w-5 h-[2px] bg-violet rounded-sm mt-2"></div>
+  </div>
+</div>
